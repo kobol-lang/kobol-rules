@@ -1,0 +1,29 @@
+package org.kobol_lang.rules.policies.eligibility
+
+import org.kobol_lang.rules.RuleContext
+import org.kobol_lang.rules.drools.fixture.Customer
+import org.kobol_lang.rules.drools.fixture.Order
+
+global org.kobol_lang.rules.RuleContext kobolContext
+
+rule "gold-discount"
+when
+    Customer(tier == "GOLD", verified == true)
+    Order(total >= 100)
+then
+    kobolContext.emit("discount", 0.10);
+end
+
+rule "age-review"
+when
+    Customer(age < 18)
+then
+    kobolContext.warn("age-review", "AGE_REVIEW", "Customer is under 18");
+end
+
+rule "manual-review"
+when
+    Customer(verified == false)
+then
+    kobolContext.warn("manual-review", "VERIFY_CUSTOMER", "Customer is not verified");
+end

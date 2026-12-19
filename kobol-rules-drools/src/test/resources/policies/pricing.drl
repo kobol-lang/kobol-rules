@@ -1,0 +1,23 @@
+package org.kobol_lang.rules.policies.pricing
+
+import org.kobol_lang.rules.RuleContext
+import org.kobol_lang.rules.drools.fixture.Customer
+import org.kobol_lang.rules.drools.fixture.Order
+
+global org.kobol_lang.rules.RuleContext kobolContext
+
+rule "gold-price"
+when
+    Customer(tier == "GOLD")
+    Order(total >= 50)
+then
+    kobolContext.emit("price", 42L);
+end
+
+rule "standard-price"
+when
+    Customer(tier != "GOLD")
+    Order(total >= 50)
+then
+    kobolContext.emit("price", 60L);
+end
